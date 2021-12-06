@@ -205,9 +205,3 @@ function InputFocus() {
 - In some cases, you might want to memoize the function to improve performance
 - A use case is when you pass this same function to multiple child components
 - Prevent unnecessary re-renders of the children as they will always be using the same function object
-
-
-# Credits
-The above wiki is meant to collate useful details on Hooks I found online and include details + examples from the following sources:
-1. [The Complete Guide to useRef() and Refs in React by Dmitri Pavlutin](https://dmitripavlutin.com/react-useref-guide/)
-2. 
