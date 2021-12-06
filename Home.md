@@ -38,7 +38,49 @@ function MoodEmoji() {
 ```
 
 ## useRef()
+- Accepts one argument as the initial value and returns a *reference*
+- A reference is an object having a special property `current`
 - Create a mutable object that will keep the same reference between renders
 - It can be used when you have a value that changes like `setState()`, the difference being it does not trigger a re-render when the value changes
 - Mutable value does NOT re-render UI
 - More common use case for `useRef()` is to grab native HTML elements from DOM
+
+```jsx
+import { useRef } from 'react';
+function MyComponent() {
+  const reference = useRef(initialValue);
+  const someHandler = () => {
+    // Access reference value:
+    const value = reference.current;
+    // Update reference value:
+    reference.current = newValue;
+  };
+  // ...
+}
+```
+
+`reference.current` accesses the reference value, and `reference.current = newValue` updates the reference value
+
+### 2 Rules to remember about references
+1. The value of the reference is **persisted** (stays the same) between component re-renderings
+2. Updating a reference does not trigger a component re-rendering
+
+### Difference between reference and state
+1. Updating a reference does not trigger re-rendering, but updating the state makes the component re-render
+2. The reference update is synchronous (the updated reference value is available right away), while the state update is *asynchronous* (the state variable is updated after re-rendering)
+
+From a higher point of view, references store infrastructure data of side-effects, while the state stores information that is directly rendered on the screen
+
+### Example for accessing DOM elements
+Another useful application of the useRef() hook is to access DOM elements. This is performed in 3 steps:
+
+Define the reference to access the element const elementRef = useRef();
+Assign the reference to ref attribute of the element: <div ref={elementRef}></div>;
+After mounting, elementRef.current points to the DOM element.
+
+
+
+# Credits
+The above wiki is meant to collate useful details on Hooks I found online and include details + examples from the following sources:
+1. [The Complete Guide to useRef() and Refs in React by Dmitri Pavlutin](https://dmitripavlutin.com/react-useref-guide/)
+2. 
