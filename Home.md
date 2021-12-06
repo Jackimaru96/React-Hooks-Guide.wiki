@@ -1,5 +1,5 @@
 # React Hooks
-## useContext()
+## `useContext()`
 - React's context API to share or scope value throughout entire component tree
 - `ContextProvider` to scope the value in a parent component and any child component down the tree can access this value and we do not need to pass down the value via props
 - When the context value in the parent component changes, it is automatically updated in the child components
@@ -43,7 +43,7 @@ function MoodEmoji() {
 </details>
 
 
-## useRef()
+## `useRef()`
 - Accepts one argument as the initial value and returns a *reference*
 - A reference is an object having a special property `current`
 - Create a mutable object that will keep the same reference between renders
@@ -138,6 +138,43 @@ function InputFocus() {
 </details>
 
 
+## `useReducer()`
+- Similar to `setState()` but using Redux pattern
+- Instead of updating the state directly, actions are dispatched to the reducer function and that reducer function determines how to compute the next state
+- Returns an array of two values: 1) The state, 2) function that dispatch an action (object that has a type and optional data payload)
+
+### Example code of `useReducer()`
+<details open>
+   <summary>Code of useReducer()</summary>
+
+   ```jsx
+   function reducer(state, action) {
+      switch(action.type) {
+         case 'increment':
+            return state + 1;
+         case 'decrement':
+            return state - 1;
+         default:
+            throw new Error();
+      }
+   }
+   function App() {
+     // [The State like state in useState(), dispatch function (type + optional data payload)]
+     // useReducer(reducer function, initial state)
+     const [state, dispatch] = useReducer(reducer, 0);
+     return ( 
+        <>
+           Count: {state}
+           <button onClick={() => dispatch({type: 'decrement'})}> - </button>
+           <button onClick={() => dispatch({type: 'increment'})}> + </button>
+        </>
+     ) 
+   }
+   ```
+</details>
+
+- Reducer function is defined by you and passed as argument to the `useReducer()` hook
+- The function takes the current state and action as arguments and uses these values to compute the next state which is usually handled inside a switch statement
 
 
 
