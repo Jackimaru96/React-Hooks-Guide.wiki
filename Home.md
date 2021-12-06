@@ -5,7 +5,11 @@
 - When the context value in the parent component changes, it is automatically updated in the child components
 - Child component consumes context value from the nearest parent provider
 
-```jsx
+### Example code of useContext()
+<details open>
+   <summary>Code of useContext() </summary>
+   
+   ```jsx
 const moods = }
 	happy: ":)",
 	sad: ":(",
@@ -36,6 +40,8 @@ function MoodEmoji() {
 	return <p> { mood } </p>
 }
 ```
+</details>
+
 
 ## useRef()
 - Accepts one argument as the initial value and returns a *reference*
@@ -44,6 +50,10 @@ function MoodEmoji() {
 - It can be used when you have a value that changes like `setState()`, the difference being it does not trigger a re-render when the value changes
 - Mutable value does NOT re-render UI
 - More common use case for `useRef()` is to grab native HTML elements from DOM
+
+### Example code of useRef()
+<details open>
+   <summary>Code of useRef() </summary>
 
 ```jsx
 import { useRef } from 'react';
@@ -58,6 +68,10 @@ function MyComponent() {
   // ...
 }
 ```
+
+</details>
+
+
 
 `reference.current` accesses the reference value, and `reference.current = newValue` updates the reference value
 
@@ -74,9 +88,56 @@ From a higher point of view, references store infrastructure data of side-effect
 ### Example for accessing DOM elements
 Another useful application of the useRef() hook is to access DOM elements. This is performed in 3 steps:
 
-Define the reference to access the element const elementRef = useRef();
-Assign the reference to ref attribute of the element: <div ref={elementRef}></div>;
-After mounting, elementRef.current points to the DOM element.
+1. Define the reference to access the element `const elementRef = useRef();`
+2. Assign the reference to ref attribute of the element: `<div ref={elementRef}></div>;`
+3. After mounting, `elementRef.current` points to the DOM element.
+
+<details open> 
+   <summary>Code example for accessing DOM elements</summary>
+
+```jsx
+import { useRef, useEffect } from 'react';
+function AccessingElement() {
+  const elementRef = useRef();
+   useEffect(() => {
+    const divElement = elementRef.current;
+    console.log(divElement); // logs <div>I'm an element</div>
+  }, []);
+  return (
+    <div ref={elementRef}>
+      I'm an element
+    </div>
+  );
+}
+```
+</details>
+
+#### Use case: focusing an input
+- One possible use case is to focus on the input field when the component mounts
+- Create a reference to input and assign the reference to `ref` attribute of the tag, and after mounting call the special method `element.focus()` on the element
+
+<details open>
+  <summary>Code Example: Focusing an input field</summary>
+
+```jsx
+import { useRef, useEffect } from 'react';
+function InputFocus() {
+  const inputRef = useRef();
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
+  return (
+    <input 
+      ref={inputRef} 
+      type="text" 
+    />
+  );
+}
+```
+ 
+</details>
+
+
 
 
 
