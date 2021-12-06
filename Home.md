@@ -176,6 +176,35 @@ function InputFocus() {
 - Reducer function is defined by you and passed as argument to the `useReducer()` hook
 - The function takes the current state and action as arguments and uses these values to compute the next state which is usually handled inside a switch statement
 
+## `useMemo()`
+- Optimise computation calls for improved performance
+- Cache result of function call (memoization); use only as needed for expensive calculations
+- Imagine you have an expensive computation, `expensiveCount()` on top of the count `useState()` hook
+- Instead of re-computing on every render, we can memoize the value - write a function that returns the computed value and add dependency in the dependency array
+
+### Example code of `useMemo()`
+<details open>
+   <summary>Code of useMemo()</summary>
+
+   ```jsx
+      function App() {
+         const [count, setCount] = useState(60);
+         const expensiveCount = useMemo(() => {
+            return count ** 2;
+         }, [count])
+         
+         return <> </>;
+      }
+   ```
+</details>
+
+
+## `useCallback()`
+- Hook used to memoize an entire function
+- When you define a function in a component, a new function object is created each time your component is re-rendered.
+- In some cases, you might want to memoize the function to improve performance
+- A use case is when you pass this same function to multiple child components
+- Prevent unnecessary re-renders of the children as they will always be using the same function object
 
 
 # Credits
