@@ -33,7 +33,7 @@
 - Need to understand the component lifecycle 
   
 
-  ![image-20211206152008003](./Lifecycle.png)
+  ![image-20211206152008003](https://github.com/Jackimaru96/React-Hooks-Guide/blob/main/Lifecycle.png)
 
 - useEffect is a function that takes a function you define as its first argument
 
