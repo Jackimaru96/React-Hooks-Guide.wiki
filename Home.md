@@ -1,4 +1,37 @@
 # React Hooks
+- UI components are often dynamic and may need to change state of data, react to lifecycle events and access elements of the DOM etc.
+- Hooks provide an ergonomic way to build components - as you can reuse stateful logic without changing your component hierarchy
+- React provide 10 built-in Hooks
+- In the past, stateful logic was tightly coupled to a class component
+- Low-level primitives/building block of React
+- Hooks are functions that always start with the word `use`
+
+# Rules of using Hooks
+1) Call them in top-level of a functional component; Do not work in regular JS functions/nested functions/loops
+2) Only exception is if you use custom Hooks
+
+## `useState()`
+- The most important and often used Hook
+- Handle reactive data; any data that changes in the application is called **state**
+
+### Example code of useState()
+<details open>
+   <summary>Code of useState() </summary>
+   
+   ```jsx
+      import {useState} from 'react';
+      function App() {
+         // state, setter function that changes the state
+         const [count, setCount] = useState(0);
+         return <></>;
+      }       
+
+   ```
+</details>
+
+## `useEffect()`
+- Need to understand the component lifecycle 
+
 ## `useContext()`
 - React's context API to share or scope value throughout entire component tree
 - `ContextProvider` to scope the value in a parent component and any child component down the tree can access this value and we do not need to pass down the value via props
